@@ -4,7 +4,7 @@ import com.github.jinahya.oracle.sample.persistence.co.Inventory;
 import com.github.jinahya.oracle.sample.persistence.co.Inventory_;
 import com.github.jinahya.oracle.sample.persistence.co.Product;
 import com.github.jinahya.oracle.sample.persistence.co.Store;
-import com.github.jinahya.persistence.test.util.JinahyaPersistenceTestUtils;
+import com.github.jinahya.persistence.test.util.JinahyaEntityManagerTestUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Nested;
@@ -122,7 +122,7 @@ class InventoryRepository_SpringBootIT
             final Store store;
             {
                 final var random =
-                        JinahyaPersistenceTestUtils.selectRandom(entityManager(), Store.class);
+                        JinahyaEntityManagerTestUtils.selectRandomEntity(entityManager(), Store.class);
                 assumeThat(random).isNotEmpty();
                 store = random.get();
             }
