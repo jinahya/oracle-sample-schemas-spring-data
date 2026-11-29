@@ -16,11 +16,12 @@ import java.util.Comparator;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * Tests {@link ProductRepository} in a JPA slice, over an embedded H2, through {@link _Repository_DataJpaTest}.
+ * Tests {@link ProductRepository} in a JPA slice, over an embedded H2, through
+ * {@link _Repository_DataJpaTest}.
  * <p>
- * See that class for how the slice is configured. Each test saves the products it needs, at the prices it needs,
- * and the slice rolls them back when it ends. The assertions name the products a test saved, and check the bounds of
- * whatever else comes back, rather than count the results.
+ * See that class for how the slice is configured. Each test saves the products it needs, at the
+ * prices it needs, and the slice rolls them back when it ends. The assertions name the products a
+ * test saved, and check the bounds of whatever else comes back, rather than count the results.
  *
  * @see ProductRepository_SpringBootIT
  */
@@ -45,8 +46,8 @@ class ProductRepository_DataJpaTest
     class FindAllByUnitPriceBetween_Test {
 
         /**
-         * Saves products at, just inside and just outside both bounds, and one with no price, and asserts that the
-         * range includes both bounds and nothing else.
+         * Saves products at, just inside and just outside both bounds, and one with no price, and
+         * asserts that the range includes both bounds and nothing else.
          */
         @Test
         void __BothBoundsInclusive() {
@@ -58,7 +59,8 @@ class ProductRepository_DataJpaTest
             final var atMax = saveProduct(max);
             final var aboveMax = saveProduct(new BigDecimal("20.01"));
             final var noPrice = saveProduct(null);
-            final var found = repositoryInstance().findAllByUnitPriceBetween(min, max, Pageable.unpaged());
+            final var found =
+                    repositoryInstance().findAllByUnitPriceBetween(min, max, Pageable.unpaged());
             assertThat(found.getContent())
                     .contains(atMin, inside, atMax)
                     .doesNotContain(belowMin, aboveMax, noPrice)
@@ -66,7 +68,8 @@ class ProductRepository_DataJpaTest
         }
 
         /**
-         * Saves a product, and asserts that a range whose lower bound is greater than its upper bound finds nothing.
+         * Saves a product, and asserts that a range whose lower bound is greater than its upper
+         * bound finds nothing.
          */
         @Test
         void _Empty_MinGreaterThanMax() {
@@ -77,8 +80,8 @@ class ProductRepository_DataJpaTest
         }
 
         /**
-         * Saves products in the range, out of order, and asserts that a page sorted by unit price comes back sorted,
-         * and counts all the matches.
+         * Saves products in the range, out of order, and asserts that a page sorted by unit price
+         * comes back sorted, and counts all the matches.
          */
         @Test
         void __Sorted() {
@@ -88,7 +91,8 @@ class ProductRepository_DataJpaTest
             saveProduct(new BigDecimal("31.00"));
             saveProduct(new BigDecimal("35.00"));
             final var found = repositoryInstance().findAllByUnitPriceBetween(
-                    min, max, PageRequest.of(0, 2, JpaSort.of(Sort.Direction.ASC, Product_.unitPrice)));
+                    min, max,
+                    PageRequest.of(0, 2, JpaSort.of(Sort.Direction.ASC, Product_.unitPrice)));
             assertThat(found.getContent())
                     .hasSizeLessThanOrEqualTo(2)
                     .isSortedAccordingTo(Comparator.comparing(Product::getUnitPrice));
@@ -97,15 +101,16 @@ class ProductRepository_DataJpaTest
     }
 
     /**
-     * Tests {@link ProductRepository#findAllByUnitPriceGreaterThanEqualAndUnitPriceLessThan(BigDecimal, BigDecimal,
-     * Pageable)}.
+     * Tests
+     * {@link ProductRepository#findAllByUnitPriceGreaterThanEqualAndUnitPriceLessThan(BigDecimal,
+     * BigDecimal, Pageable)}.
      */
     @Nested
     class FindAllByUnitPriceGreaterThanEqualAndUnitPriceLessThan_Test {
 
         /**
-         * Saves products at, just inside and just outside both bounds, and one with no price, and asserts that the
-         * range includes its lower bound but not its upper one.
+         * Saves products at, just inside and just outside both bounds, and one with no price, and
+         * asserts that the range includes its lower bound but not its upper one.
          */
         @Test
         void __HalfOpen() {
@@ -116,28 +121,33 @@ class ProductRepository_DataJpaTest
             final var belowMax = saveProduct(new BigDecimal("19.99"));
             final var atMax = saveProduct(max);
             final var noPrice = saveProduct(null);
-            final var found = repositoryInstance().findAllByUnitPriceGreaterThanEqualAndUnitPriceLessThan(
-                    min, max, Pageable.unpaged());
+            final var found =
+                    repositoryInstance().findAllByUnitPriceGreaterThanEqualAndUnitPriceLessThan(
+                            min, max, Pageable.unpaged());
             assertThat(found.getContent())
                     .contains(atMin, belowMax)
                     .doesNotContain(belowMin, atMax, noPrice)
-                    .allSatisfy(p -> assertThat(p.getUnitPrice()).isGreaterThanOrEqualTo(min).isLessThan(max));
+                    .allSatisfy(p -> assertThat(p.getUnitPrice()).isGreaterThanOrEqualTo(min)
+                            .isLessThan(max));
         }
 
         /**
-         * Saves a product at a price, and asserts that a range whose bounds are both that price finds nothing.
+         * Saves a product at a price, and asserts that a range whose bounds are both that price
+         * finds nothing.
          */
         @Test
         void _Empty_MinEqualsMax() {
             final var price = new BigDecimal("15.00");
             saveProduct(price);
-            final var found = repositoryInstance().findAllByUnitPriceGreaterThanEqualAndUnitPriceLessThan(
-                    price, price, Pageable.unpaged());
+            final var found =
+                    repositoryInstance().findAllByUnitPriceGreaterThanEqualAndUnitPriceLessThan(
+                            price, price, Pageable.unpaged());
             assertThat(found).isEmpty();
         }
 
         /**
-         * Saves a product at the bound two consecutive ranges share, and asserts that only the upper range finds it.
+         * Saves a product at the bound two consecutive ranges share, and asserts that only the
+         * upper range finds it.
          */
         @Test
         void __ConsecutiveRangesDisjoint() {
@@ -145,10 +155,12 @@ class ProductRepository_DataJpaTest
             final var shared = new BigDecimal("20.00");
             final var upper = new BigDecimal("30.00");
             final var atShared = saveProduct(shared);
-            final var below = repositoryInstance().findAllByUnitPriceGreaterThanEqualAndUnitPriceLessThan(
-                    lower, shared, Pageable.unpaged());
-            final var above = repositoryInstance().findAllByUnitPriceGreaterThanEqualAndUnitPriceLessThan(
-                    shared, upper, Pageable.unpaged());
+            final var below =
+                    repositoryInstance().findAllByUnitPriceGreaterThanEqualAndUnitPriceLessThan(
+                            lower, shared, Pageable.unpaged());
+            final var above =
+                    repositoryInstance().findAllByUnitPriceGreaterThanEqualAndUnitPriceLessThan(
+                            shared, upper, Pageable.unpaged());
             assertThat(below.getContent()).doesNotContain(atShared);
             assertThat(above.getContent()).contains(atShared);
         }

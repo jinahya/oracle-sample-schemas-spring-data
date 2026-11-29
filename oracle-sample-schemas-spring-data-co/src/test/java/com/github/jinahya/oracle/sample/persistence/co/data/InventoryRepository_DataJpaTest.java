@@ -10,11 +10,13 @@ import org.springframework.data.domain.Pageable;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * Tests {@link InventoryRepository} in a JPA slice, over an embedded H2, through {@link _Repository_DataJpaTest}.
+ * Tests {@link InventoryRepository} in a JPA slice, over an embedded H2, through
+ * {@link _Repository_DataJpaTest}.
  * <p>
- * See that class for how the slice is configured. Each test saves the stores, products and inventories it needs,
- * through the fixtures, and the slice rolls them back when it ends. The stores and products are new to each test, so
- * the inventories found by one of them are exactly those the test saved.
+ * See that class for how the slice is configured. Each test saves the stores, products and
+ * inventories it needs, through the fixtures, and the slice rolls them back when it ends. The
+ * stores and products are new to each test, so the inventories found by one of them are exactly
+ * those the test saved.
  *
  * @see InventoryRepository_SpringBootIT
  */
@@ -49,8 +51,8 @@ class InventoryRepository_DataJpaTest
         }
 
         /**
-         * Saves two inventories at one store and one at another, and asserts that finding by the first store returns
-         * its two, and not the other's.
+         * Saves two inventories at one store and one at another, and asserts that finding by the
+         * first store returns its two, and not the other's.
          */
         @Test
         void _NotEmpty_Known() {
@@ -83,8 +85,8 @@ class InventoryRepository_DataJpaTest
         }
 
         /**
-         * Saves inventories of one product at two stores and one of another product, and asserts that finding by the
-         * first product returns its two, and not the other's.
+         * Saves inventories of one product at two stores and one of another product, and asserts
+         * that finding by the first product returns its two, and not the other's.
          */
         @Test
         void _NotEmpty_Known() {
@@ -107,8 +109,8 @@ class InventoryRepository_DataJpaTest
     class FindByStoreAndProduct_Test {
 
         /**
-         * Saves a store and a product that each have an inventory, but not with each other, and asserts that finding
-         * by the pair returns an empty optional.
+         * Saves a store and a product that each have an inventory, but not with each other, and
+         * asserts that finding by the pair returns an empty optional.
          */
         @Test
         void _Empty_Unknown() {
@@ -121,10 +123,11 @@ class InventoryRepository_DataJpaTest
         }
 
         /**
-         * Saves an inventory, and asserts that finding by its store and product returns that very instance.
+         * Saves an inventory, and asserts that finding by its store and product returns that very
+         * instance.
          * <p>
-         * The query goes to the database, and the row it reads resolves to the instance already managed in the test's
-         * persistence context; hence {@code isSameAs}.
+         * The query goes to the database, and the row it reads resolves to the instance already
+         * managed in the test's persistence context; hence {@code isSameAs}.
          */
         @Test
         void _NotEmpty_Known() {

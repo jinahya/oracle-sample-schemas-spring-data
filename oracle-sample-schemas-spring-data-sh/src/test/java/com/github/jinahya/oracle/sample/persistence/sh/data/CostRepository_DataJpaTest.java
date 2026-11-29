@@ -4,10 +4,11 @@ import com.github.jinahya.oracle.sample.persistence.sh.Cost;
 import com.github.jinahya.oracle.sample.persistence.sh.mapped.CostId;
 
 /**
- * Tests {@link CostRepository} in a JPA slice, over an embedded H2, through {@link _Repository_DataJpaTest}.
+ * Tests {@link CostRepository} in a JPA slice, over an embedded H2, through
+ * {@link _Repository_DataJpaTest}.
  * <p>
- * See that class for how the slice is configured. There are no tests here yet, and the base declares none, so this
- * class runs nothing so far.
+ * See that class for how the slice is configured. There are no tests here yet, and the base
+ * declares none, so this class runs nothing so far.
  *
  * @see CostRepository_SpringBootIT
  */

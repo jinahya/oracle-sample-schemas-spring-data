@@ -44,7 +44,7 @@ import java.util.Optional;
 @Entity
 @Table(name = MappedEmployee.TABLE_NAME,
        comment = "employees table. References with departments,\n" +
-               "jobs, job_history tables. Contains a self reference.")
+                 "jobs, job_history tables. Contains a self reference.")
 public class Employee
         extends MappedEmployee {
 

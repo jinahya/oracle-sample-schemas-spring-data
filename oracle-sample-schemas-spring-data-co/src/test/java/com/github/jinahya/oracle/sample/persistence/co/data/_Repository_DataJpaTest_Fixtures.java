@@ -9,11 +9,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.TestComponent;
 
 /**
- * Persists the fixtures a {@code @DataJpaTest} needs, through the repositories, never through the entity manager.
+ * Persists the fixtures a {@code @DataJpaTest} needs, through the repositories, never through the
+ * entity manager.
  * <p>
- * Each method randomizes an entity with the upstream randomizer, gives it whatever it refers to (persisted the same
- * way, or passed in), and saves it through that entity's repository. The ids of {@code CO}'s tables are
- * {@code IDENTITY} columns, which the randomizers leave {@code null}, so a saved fixture gets an id the H2 hands out.
+ * Each method randomizes an entity with the upstream randomizer, gives it whatever it refers to
+ * (persisted the same way, or passed in), and saves it through that entity's repository. The ids of
+ * {@code CO}'s tables are {@code IDENTITY} columns, which the randomizers leave {@code null}, so a
+ * saved fixture gets an id the H2 hands out.
  * <p>
  * {@link _Repository_DataJpaTest} imports it; a slice test reaches it as {@code fixtures()}.
  */
@@ -21,7 +23,8 @@ import org.springframework.boot.test.context.TestComponent;
 class _Repository_DataJpaTest_Fixtures {
 
     /**
-     * Returns a randomized instance of the specified class, through its upstream {@code <Entity>_Randomizer}.
+     * Returns a randomized instance of the specified class, through its upstream
+     * {@code <Entity>_Randomizer}.
      *
      * @param clazz the class to randomize.
      * @param <T>   the type of the class.

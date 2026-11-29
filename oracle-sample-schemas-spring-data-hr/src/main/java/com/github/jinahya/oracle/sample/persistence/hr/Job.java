@@ -38,7 +38,7 @@ import java.util.List;
 @Entity
 @Table(name = MappedJob.TABLE_NAME,
        comment = "jobs table with job titles and salary ranges.\n" +
-               "References with employees and job_history table.")
+                 "References with employees and job_history table.")
 public class Job
         extends MappedJob {
 

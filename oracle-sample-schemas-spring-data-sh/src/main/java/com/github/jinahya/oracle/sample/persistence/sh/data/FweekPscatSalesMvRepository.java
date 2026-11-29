@@ -6,7 +6,8 @@ import com.github.jinahya.oracle.sample.persistence.sh.mapped.FweekPscatSalesMvI
 import org.springframework.stereotype.Repository;
 
 /**
- * A repository for {@link FweekPscatSalesMv}, the {@code FWEEK_PSCAT_SALES_MV} materialized view of the Sales History schema.
+ * A repository for {@link FweekPscatSalesMv}, the {@code FWEEK_PSCAT_SALES_MV} materialized view of
+ * the Sales History schema.
  *
  * @see FweekPscatSalesMv
  * @see FweekPscatSalesMv_

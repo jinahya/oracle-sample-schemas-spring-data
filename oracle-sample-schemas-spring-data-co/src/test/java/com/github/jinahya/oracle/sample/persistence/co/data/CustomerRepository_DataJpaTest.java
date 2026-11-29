@@ -11,10 +11,11 @@ import java.util.concurrent.ThreadLocalRandom;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * Tests {@link CustomerRepository} in a JPA slice, over an embedded H2, through {@link _Repository_DataJpaTest}.
+ * Tests {@link CustomerRepository} in a JPA slice, over an embedded H2, through
+ * {@link _Repository_DataJpaTest}.
  * <p>
- * See that class for how the slice is configured. Each test saves the customers it needs through the fixtures, and the
- * slice rolls them back when it ends.
+ * See that class for how the slice is configured. Each test saves the customers it needs through
+ * the fixtures, and the slice rolls them back when it ends.
  *
  * @see CustomerRepository_SpringBootIT
  */
@@ -39,8 +40,8 @@ class CustomerRepository_DataJpaTest
         /**
          * Asserts that finding by a random id returns an empty optional.
          * <p>
-         * The id is drawn from the whole {@code long} range, so it is all but certain to miss the small identity values
-         * the H2 hands out.
+         * The id is drawn from the whole {@code long} range, so it is all but certain to miss the
+         * small identity values the H2 hands out.
          */
         @Test
         void _Empty_Unknown() {
@@ -52,8 +53,8 @@ class CustomerRepository_DataJpaTest
         /**
          * Saves a randomized customer, and asserts that finding it by its id returns it.
          * <p>
-         * {@code findById} is {@code EntityManager.find}, which answers from the test's persistence context, where the
-         * customer is already managed, without going to the database.
+         * {@code findById} is {@code EntityManager.find}, which answers from the test's persistence
+         * context, where the customer is already managed, without going to the database.
          */
         @Test
         void _NotEmpty_Known() {
@@ -74,24 +75,26 @@ class CustomerRepository_DataJpaTest
          */
         @Test
         void _Empty_Unknown() {
-            final var selected = repositoryInstance().selectOneByEmailAddress("unknown@unknown.com");
+            final var selected =
+                    repositoryInstance().selectOneByEmailAddress("unknown@unknown.com");
             assertThat(selected).isEmpty();
         }
 
         /**
-         * Saves a randomized customer, and asserts that selecting it by its email address, through the
-         * {@code Customer.selectOneByEmailAddress} named query, returns that very instance.
+         * Saves a randomized customer, and asserts that selecting it by its email address, through
+         * the {@code Customer.selectOneByEmailAddress} named query, returns that very instance.
          * <p>
-         * The query does go to the database, and the row it reads resolves to the instance already managed in the
-         * test's persistence context; hence {@code isSameAs}.
+         * The query does go to the database, and the row it reads resolves to the instance already
+         * managed in the test's persistence context; hence {@code isSameAs}.
          * <p>
-         * This is also the test that catches a lost {@code @Param}. The context starts either way; only a call that
-         * binds the argument fails.
+         * This is also the test that catches a lost {@code @Param}. The context starts either way;
+         * only a call that binds the argument fails.
          */
         @Test
         void _NotEmpty_Known() {
             final var saved = fixtures().customer();
-            final var selected = repositoryInstance().selectOneByEmailAddress(saved.getEmailAddress());
+            final var selected =
+                    repositoryInstance().selectOneByEmailAddress(saved.getEmailAddress());
             assertThat(selected).hasValueSatisfying(v -> assertThat(v).isSameAs(saved));
         }
     }
@@ -112,11 +115,12 @@ class CustomerRepository_DataJpaTest
         }
 
         /**
-         * Saves a randomized customer, and asserts that finding it by its email address returns that very instance.
+         * Saves a randomized customer, and asserts that finding it by its email address returns
+         * that very instance.
          * <p>
-         * The query does go to the database, but the test's transaction holds one persistence context, and a row whose
-         * id is already managed there resolves to the managed instance; hence {@code isSameAs}, not just
-         * {@code isEqualTo}.
+         * The query does go to the database, but the test's transaction holds one persistence
+         * context, and a row whose id is already managed there resolves to the managed instance;
+         * hence {@code isSameAs}, not just {@code isEqualTo}.
          */
         @Test
         void _NotEmpty_Known() {
@@ -126,12 +130,14 @@ class CustomerRepository_DataJpaTest
         }
 
         /**
-         * Runs the same lookup as a {@link Specification}, and asserts that it finds that very instance too.
+         * Runs the same lookup as a {@link Specification}, and asserts that it finds that very
+         * instance too.
          * <p>
          * A query method is not the only way to a query: {@link CustomerRepository} extends
-         * {@link org.springframework.data.jpa.repository.JpaSpecificationExecutor}, through {@link _Repository}, so a
-         * criteria predicate built by the caller works whatever methods the repository declares. The attribute is
-         * named through the generated {@link Customer_#emailAddress} metamodel, not by string.
+         * {@link org.springframework.data.jpa.repository.JpaSpecificationExecutor}, through
+         * {@link _Repository}, so a criteria predicate built by the caller works whatever methods
+         * the repository declares. The attribute is named through the generated
+         * {@link Customer_#emailAddress} metamodel, not by string.
          */
         @Test
         void __CriteriaApi() {

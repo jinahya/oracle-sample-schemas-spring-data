@@ -26,10 +26,11 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assumptions.assumeThat;
 
 /**
- * Tests {@link InventoryRepository} against the installed CO schema, through {@link _Repository_SpringBootIT}.
+ * Tests {@link InventoryRepository} against the installed CO schema, through
+ * {@link _Repository_SpringBootIT}.
  * <p>
- * See that class for the context and the transactions. The tests here only read. The base's own tests, such as its
- * {@code findById} round trips, run here too.
+ * See that class for the context and the transactions. The tests here only read. The base's own
+ * tests, such as its {@code findById} round trips, run here too.
  * <p>
  * Needs the database of {@code application.yaml} up and the CO schema installed; see that file.
  *
@@ -56,8 +57,9 @@ class InventoryRepository_SpringBootIT
     /**
      * Selects the first five inventories, by id, as the fixture for the parameterized tests.
      * <p>
-     * Their stores and products are lazy, so each comes back as an uninitialized proxy of a persistence context that
-     * has already closed; only its id is usable, which is all a query by it needs.
+     * Their stores and products are lazy, so each comes back as an uninitialized proxy of a
+     * persistence context that has already closed; only its id is usable, which is all a query by
+     * it needs.
      * <p>
      * An empty table aborts the tests of this class rather than failing them.
      */
@@ -84,23 +86,25 @@ class InventoryRepository_SpringBootIT
         }
 
         /**
-         * Asserts that finding by the store of a selected inventory, a detached uninitialized proxy, finds that
-         * inventory.
+         * Asserts that finding by the store of a selected inventory, a detached uninitialized
+         * proxy, finds that inventory.
          *
-         * @param inventory one of the inventories selected in {@link InventoryRepository_SpringBootIT#__()}.
+         * @param inventory one of the inventories selected in
+         *                  {@link InventoryRepository_SpringBootIT#__()}.
          */
         @MethodSource("inventories")
         @ParameterizedTest
         void __(final Inventory inventory) {
-            final var found = repositoryInstance().findAllByStore(inventory.getStore(), Pageable.unpaged());
+            final var found =
+                    repositoryInstance().findAllByStore(inventory.getStore(), Pageable.unpaged());
             assertThat(found.getContent())
                     .extracting(Inventory::getInventoryId)
                     .contains(inventory.getInventoryId());
         }
 
         /**
-         * Selects a random inventory, and asserts, in one transaction, that every inventory found by its store has that
-         * very store.
+         * Selects a random inventory, and asserts, in one transaction, that every inventory found
+         * by its store has that very store.
          */
         @Transactional
         @Test
@@ -117,7 +121,8 @@ class InventoryRepository_SpringBootIT
         void __OrderByProductInventoryAsc() {
             final Store store;
             {
-                final var random = JinahyaPersistenceTestUtils.selectRandom(entityManager(), Store.class);
+                final var random =
+                        JinahyaPersistenceTestUtils.selectRandom(entityManager(), Store.class);
                 assumeThat(random).isNotEmpty();
                 store = random.get();
             }
@@ -142,23 +147,25 @@ class InventoryRepository_SpringBootIT
         }
 
         /**
-         * Asserts that finding by the product of a selected inventory, a detached uninitialized proxy, finds that
-         * inventory.
+         * Asserts that finding by the product of a selected inventory, a detached uninitialized
+         * proxy, finds that inventory.
          *
-         * @param inventory one of the inventories selected in {@link InventoryRepository_SpringBootIT#__()}.
+         * @param inventory one of the inventories selected in
+         *                  {@link InventoryRepository_SpringBootIT#__()}.
          */
         @MethodSource("inventories")
         @ParameterizedTest
         void __(final Inventory inventory) {
-            final var found = repositoryInstance().findAllByProduct(inventory.getProduct(), Pageable.unpaged());
+            final var found = repositoryInstance().findAllByProduct(inventory.getProduct(),
+                                                                    Pageable.unpaged());
             assertThat(found.getContent())
                     .extracting(Inventory::getInventoryId)
                     .contains(inventory.getInventoryId());
         }
 
         /**
-         * Selects a random inventory, and asserts, in one transaction, that every inventory found by its product has
-         * that very product.
+         * Selects a random inventory, and asserts, in one transaction, that every inventory found
+         * by its product has that very product.
          */
         @Transactional
         @Test
@@ -183,29 +190,32 @@ class InventoryRepository_SpringBootIT
         }
 
         /**
-         * Asserts that finding by the store and the product of a selected inventory, both detached uninitialized
-         * proxies, finds that inventory.
+         * Asserts that finding by the store and the product of a selected inventory, both detached
+         * uninitialized proxies, finds that inventory.
          *
-         * @param inventory one of the inventories selected in {@link InventoryRepository_SpringBootIT#__()}.
+         * @param inventory one of the inventories selected in
+         *                  {@link InventoryRepository_SpringBootIT#__()}.
          */
         @MethodSource("inventories")
         @ParameterizedTest
         void __(final Inventory inventory) {
-            final var found = repositoryInstance().findByStoreAndProduct(inventory.getStore(), inventory.getProduct());
+            final var found = repositoryInstance().findByStoreAndProduct(inventory.getStore(),
+                                                                         inventory.getProduct());
             assertThat(found).hasValueSatisfying(
                     v -> assertThat(v.getInventoryId()).isEqualTo(inventory.getInventoryId())
             );
         }
 
         /**
-         * Selects a random inventory, and asserts, in one transaction, that finding by its store and product returns
-         * that very instance.
+         * Selects a random inventory, and asserts, in one transaction, that finding by its store
+         * and product returns that very instance.
          */
         @Transactional
         @Test
         void __Transactional() {
             final var selected = selectRandomPresent();
-            final var found = repositoryInstance().findByStoreAndProduct(selected.getStore(), selected.getProduct());
+            final var found = repositoryInstance().findByStoreAndProduct(selected.getStore(),
+                                                                         selected.getProduct());
             assertThat(found).hasValueSatisfying(v -> assertThat(v).isSameAs(selected));
         }
     }

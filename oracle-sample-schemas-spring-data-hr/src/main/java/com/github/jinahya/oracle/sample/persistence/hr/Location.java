@@ -42,8 +42,8 @@ import java.util.Optional;
 @Entity
 @Table(name = MappedLocation.TABLE_NAME,
        comment = "Locations table that contains specific address of a specific office,\n" +
-               "warehouse, and/or production site of a company. Does not store addresses /\n" +
-               "locations of customers. references with the departments and countries tables. ")
+                 "warehouse, and/or production site of a company. Does not store addresses /\n" +
+                 "locations of customers. references with the departments and countries tables. ")
 public class Location
         extends MappedLocation {
 

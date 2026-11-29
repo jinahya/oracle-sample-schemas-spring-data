@@ -50,7 +50,8 @@ import java.util.List;
 public class Product
         extends MappedProduct {
 
-    // -------------------------------------------------------------------------------- ENTITY_GRAPHS
+    // --------------------------------------------------------------------------------
+    // ENTITY_GRAPHS
 
     /**
      * The name of the entity graph which fetches the lazy

@@ -21,7 +21,6 @@ package com.github.jinahya.oracle.sample.persistence.sh;
  */
 
 import com.github.jinahya.oracle.sample.persistence.sh.mapped.MappedPromotion;
-
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 
@@ -33,7 +32,7 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name = MappedPromotion.TABLE_NAME,
        comment = "dimension table without a PK-FK relationship with the facts table, to show " +
-               "outer join functionality")
+                 "outer join functionality")
 public class Promotion
         extends MappedPromotion {
 

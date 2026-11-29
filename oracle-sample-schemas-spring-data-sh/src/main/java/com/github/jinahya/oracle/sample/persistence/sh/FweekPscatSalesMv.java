@@ -22,7 +22,6 @@ package com.github.jinahya.oracle.sample.persistence.sh;
 
 import com.github.jinahya.oracle.sample.persistence.sh.mapped.FweekPscatSalesMvId;
 import com.github.jinahya.oracle.sample.persistence.sh.mapped.MappedFweekPscatSalesMv;
-
 import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;

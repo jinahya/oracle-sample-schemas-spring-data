@@ -55,7 +55,7 @@ import java.util.Objects;
 @Entity
 @Table(name = MappedSales.TABLE_NAME,
        comment = "facts table, without a primary key; all rows are uniquely identified by the " +
-               "combination of all foreign keys")
+                 "combination of all foreign keys")
 public class Sales
         extends MappedSales {
 

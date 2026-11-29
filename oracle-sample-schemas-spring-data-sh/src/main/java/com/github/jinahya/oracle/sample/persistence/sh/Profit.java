@@ -22,7 +22,6 @@ package com.github.jinahya.oracle.sample.persistence.sh;
 
 import com.github.jinahya.oracle.sample.persistence.sh.mapped.ProfitId;
 import com.github.jinahya.oracle.sample.persistence.sh.mapped.MappedProfit;
-
 import jakarta.persistence.Entity;
 import jakarta.persistence.IdClass;
 import jakarta.persistence.Table;

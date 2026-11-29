@@ -13,12 +13,14 @@ import static org.assertj.core.api.Assertions.assertThat;
 /**
  * Tests {@link ___Spring_TestContext}, in the full context.
  * <p>
- * Booting proves that the {@code @EntityScan} finds the entities in the parent package of this module.
+ * Booting proves that the {@code @EntityScan} finds the entities in the parent package of this
+ * module.
  * <p>
- * It does <em>not</em> prove that the database is reachable. {@code application.yaml} names the dialect, so Hibernate
- * only logs a failed metadata connection ({@code HHH000342}) and starts anyway. Nothing here runs a query, so this test
- * passes with no HR schema at all, and it does not exercise {@code hibernate.default_schema} either. The first
- * repository test that queries the schema will cover both.
+ * It does <em>not</em> prove that the database is reachable. {@code application.yaml} names the
+ * dialect, so Hibernate only logs a failed metadata connection ({@code HHH000342}) and starts
+ * anyway. Nothing here runs a query, so this test passes with no HR schema at all, and it does not
+ * exercise {@code hibernate.default_schema} either. The first repository test that queries the
+ * schema will cover both.
  *
  * @see ___Spring_TestContext
  * @see SpringTestContext_DataJpaTest
@@ -36,8 +38,8 @@ class SpringTestContext_SpringBootTest {
         /**
          * Asserts that the persistence unit holds entities, among them the composite-key ones.
          * <p>
-         * An empty metamodel would mean the scan found nothing; the composite-key entities are named so that a mapping
-         * of any of them breaking the scan is noticed.
+         * An empty metamodel would mean the scan found nothing; the composite-key entities are
+         * named so that a mapping of any of them breaking the scan is noticed.
          */
         @Test
         void __() {

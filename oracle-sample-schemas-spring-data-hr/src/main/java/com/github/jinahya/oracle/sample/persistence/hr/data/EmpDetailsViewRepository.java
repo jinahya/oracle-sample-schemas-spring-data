@@ -5,7 +5,8 @@ import com.github.jinahya.oracle.sample.persistence.hr.EmpDetailsView_;
 import org.springframework.stereotype.Repository;
 
 /**
- * A repository for {@link EmpDetailsView}, the {@code EMP_DETAILS_VIEW} view of the Human Resources schema.
+ * A repository for {@link EmpDetailsView}, the {@code EMP_DETAILS_VIEW} view of the Human Resources
+ * schema.
  *
  * @see EmpDetailsView
  * @see EmpDetailsView_

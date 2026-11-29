@@ -3,10 +3,11 @@ package com.github.jinahya.oracle.sample.persistence.hr.data;
 import com.github.jinahya.oracle.sample.persistence.hr.EmpDetailsView;
 
 /**
- * Tests {@link EmpDetailsViewRepository} against the installed HR schema, through {@link _Repository_SpringBootIT}.
+ * Tests {@link EmpDetailsViewRepository} against the installed HR schema, through
+ * {@link _Repository_SpringBootIT}.
  * <p>
- * See that class for the context and the transactions. There are no tests here yet; the base's own, such as its
- * {@code findById} round trips, run here.
+ * See that class for the context and the transactions. There are no tests here yet; the base's own,
+ * such as its {@code findById} round trips, run here.
  *
  * @see EmpDetailsViewRepository_DataJpaTest
  */

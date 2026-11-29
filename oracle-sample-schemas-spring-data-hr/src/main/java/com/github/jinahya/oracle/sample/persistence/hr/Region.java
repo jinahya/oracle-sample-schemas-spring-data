@@ -38,7 +38,7 @@ import java.util.List;
 @Entity
 @Table(name = MappedRegion.TABLE_NAME,
        comment = "Regions table that contains region numbers and names. references with the " +
-               "Countries table.")
+                 "Countries table.")
 public class Region
         extends MappedRegion {
 

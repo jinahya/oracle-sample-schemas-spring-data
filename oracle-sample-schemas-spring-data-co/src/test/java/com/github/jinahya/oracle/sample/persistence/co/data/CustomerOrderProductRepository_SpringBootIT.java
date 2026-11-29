@@ -3,15 +3,17 @@ package com.github.jinahya.oracle.sample.persistence.co.data;
 import com.github.jinahya.oracle.sample.persistence.co.CustomerOrderProduct;
 
 /**
- * Tests {@link CustomerOrderProductRepository} against the installed CO schema, through {@link _Repository_SpringBootIT}.
+ * Tests {@link CustomerOrderProductRepository} against the installed CO schema, through
+ * {@link _Repository_SpringBootIT}.
  * <p>
- * See that class for the context and the transactions. There are no tests here yet; the base's own, such as its
- * {@code findById} round trips, run here.
+ * See that class for the context and the transactions. There are no tests here yet; the base's own,
+ * such as its {@code findById} round trips, run here.
  *
  * @see CustomerOrderProductRepository_DataJpaTest
  */
 class CustomerOrderProductRepository_SpringBootIT
-        extends _Repository_SpringBootIT<CustomerOrderProductRepository, CustomerOrderProduct, Long> {
+        extends
+        _Repository_SpringBootIT<CustomerOrderProductRepository, CustomerOrderProduct, Long> {
 
     /**
      * Creates a new instance.

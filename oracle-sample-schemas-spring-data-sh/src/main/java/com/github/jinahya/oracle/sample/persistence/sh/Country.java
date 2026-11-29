@@ -21,7 +21,6 @@ package com.github.jinahya.oracle.sample.persistence.sh;
  */
 
 import com.github.jinahya.oracle.sample.persistence.sh.mapped.MappedCountry;
-
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 

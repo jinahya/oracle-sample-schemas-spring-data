@@ -26,10 +26,10 @@ import static org.assertj.core.api.Assumptions.assumeThat;
  * Tests {@link CustomerRepository} against the installed CO schema, through the full context of
  * {@link ___Spring_TestContext}.
  * <p>
- * Unlike a {@code @DataJpaTest}, a {@code @SpringBootTest} neither swaps in an embedded database nor wraps a test in a
- * rolled-back transaction. Each repository call runs in its own transaction, and in a persistence context of its own,
- * and commits. A test here that saves therefore leaves what it saves in {@code CO.CUSTOMERS}; the tests that are here
- * now only read.
+ * Unlike a {@code @DataJpaTest}, a {@code @SpringBootTest} neither swaps in an embedded database
+ * nor wraps a test in a rolled-back transaction. Each repository call runs in its own transaction,
+ * and in a persistence context of its own, and commits. A test here that saves therefore leaves
+ * what it saves in {@code CO.CUSTOMERS}; the tests that are here now only read.
  * <p>
  * Needs the database of {@code application.yaml} up and the CO schema installed; see that file.
  *
@@ -47,13 +47,14 @@ class CustomerRepository_SpringBootIT {
     /**
      * Selects the first five customers, by id, as the fixture for the parameterized tests.
      * <p>
-     * Ordered by id so that the rows are the ones Oracle's installer put there, not ones that some run of a test has
-     * saved since. Runs once per class, which {@link TestInstance.Lifecycle#PER_CLASS} allows to be an instance method,
-     * so the autowired repository is already there; the result goes into a static field so that the static method
+     * Ordered by id so that the rows are the ones Oracle's installer put there, not ones that some
+     * run of a test has saved since. Runs once per class, which
+     * {@link TestInstance.Lifecycle#PER_CLASS} allows to be an instance method, so the autowired
+     * repository is already there; the result goes into a static field so that the static method
      * sources of the nested classes can reach it.
      * <p>
-     * An empty table aborts the tests of this class rather than failing them: it is the fixture that is missing, not
-     * the behaviour under test that is wrong.
+     * An empty table aborts the tests of this class rather than failing them: it is the fixture
+     * that is missing, not the behaviour under test that is wrong.
      */
     @BeforeAll
     void __() {

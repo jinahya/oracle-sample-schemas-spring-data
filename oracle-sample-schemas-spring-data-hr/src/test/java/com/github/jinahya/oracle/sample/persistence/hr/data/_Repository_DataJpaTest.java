@@ -12,19 +12,21 @@ import org.springframework.test.context.ActiveProfiles;
  * The base of the tests that run a repository in a JPA slice, over an embedded H2.
  * <p>
  * The {@code h2} profile ({@code application-h2.yaml}) replaces the Oracle datasource of
- * {@code application.yaml} with an embedded H2 in the mode upstream's own in-memory unit runs on, rather than the H2 a
- * bare {@code @DataJpaTest} would swap in. The JPA settings of {@code application.yaml} still apply, so the H2 would
- * get {@code ddl-auto: none}, {@code default_schema: HR} and {@code OracleDialect}, and hold no tables.
- * {@link _Repository_DataJpaTest_Configuration} overrides those, so the tests of a subclass run against a schema
- * generated from the entities. It also turns off the {@code show_sql} that {@code @DataJpaTest} turns on, so each
- * statement is logged once, by the {@code org.hibernate.SQL} logger.
+ * {@code application.yaml} with an embedded H2 in the mode upstream's own in-memory unit runs on,
+ * rather than the H2 a bare {@code @DataJpaTest} would swap in. The JPA settings of
+ * {@code application.yaml} still apply, so the H2 would get {@code ddl-auto: none},
+ * {@code default_schema: HR} and {@code OracleDialect}, and hold no tables.
+ * {@link _Repository_DataJpaTest_Configuration} overrides those, so the tests of a subclass run
+ * against a schema generated from the entities. It also turns off the {@code show_sql} that
+ * {@code @DataJpaTest} turns on, so each statement is logged once, by the {@code org.hibernate.SQL}
+ * logger.
  * <p>
- * {@code @DataJpaTest} is {@code @Transactional}, so each test runs in one transaction, and one persistence context,
- * which is rolled back when it ends. Nothing a test writes survives it. All three annotations are inherited, so a
- * subclass needs none of them.
+ * {@code @DataJpaTest} is {@code @Transactional}, so each test runs in one transaction, and one
+ * persistence context, which is rolled back when it ends. Nothing a test writes survives it. All
+ * three annotations are inherited, so a subclass needs none of them.
  * <p>
- * The H2 starts empty, so a test persists what it queries, through {@link #fixtures()}, which saves randomized
- * entities through their repositories.
+ * The H2 starts empty, so a test persists what it queries, through {@link #fixtures()}, which saves
+ * randomized entities through their repositories.
  *
  * @param <T> the type of the repository under test.
  * @param <U> the type of the entity the repository manages.

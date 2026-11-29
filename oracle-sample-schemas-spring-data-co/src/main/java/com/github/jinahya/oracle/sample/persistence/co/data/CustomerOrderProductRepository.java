@@ -5,7 +5,8 @@ import com.github.jinahya.oracle.sample.persistence.co.CustomerOrderProduct_;
 import org.springframework.stereotype.Repository;
 
 /**
- * A repository for {@link CustomerOrderProduct}, the {@code CUSTOMER_ORDER_PRODUCTS} view of the Customer Orders schema.
+ * A repository for {@link CustomerOrderProduct}, the {@code CUSTOMER_ORDER_PRODUCTS} view of the
+ * Customer Orders schema.
  *
  * @see CustomerOrderProduct
  * @see CustomerOrderProduct_

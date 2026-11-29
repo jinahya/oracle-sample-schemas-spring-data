@@ -5,7 +5,8 @@ import com.github.jinahya.oracle.sample.persistence.hr.Department_;
 import org.springframework.stereotype.Repository;
 
 /**
- * A repository for {@link Department}, the {@code DEPARTMENTS} table of the Human Resources schema.
+ * A repository for {@link Department}, the {@code DEPARTMENTS} table of the Human Resources
+ * schema.
  *
  * @see Department
  * @see Department_

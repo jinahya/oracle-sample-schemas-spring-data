@@ -22,7 +22,6 @@ package com.github.jinahya.oracle.sample.persistence.sh;
 
 import com.github.jinahya.oracle.sample.persistence.sh.mapped.CostId;
 import com.github.jinahya.oracle.sample.persistence.sh.mapped.MappedCost;
-
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.IdClass;
